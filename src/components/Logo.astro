@@ -1,0 +1,32 @@
+---
+// Logotyp typograficzny + prosty znak zamku (w duchu obecnego logo).
+import { site } from '../data/site';
+import { u } from '../lib/url';
+interface Props {
+  jasny?: boolean;
+  podpis?: boolean;
+}
+const { jasny = false, podpis = true } = Astro.props;
+---
+
+<a href={u('#top')} class:list={['logo', { 'logo--jasny': jasny }]} aria-label={`${site.nazwa} – początek strony`}>
+  <svg class="logo__znak" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" focusable="false">
+    <path
+      d="M6 36V14h4v4h4v-4h4v4h4v-4h4v4h4v-4h4v22"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="miter"></path>
+    <path d="M16 36v-7a4 4 0 0 1 8 0v7" fill="none" stroke="currentColor" stroke-width="2"></path>
+    <path d="M14 8V3h4v2h4V3h4v5" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"></path>
+    <path d="M3 36h34" stroke="currentColor" stroke-width="2"></path>
+  </svg>
+  <span class="logo__tekst">
+    <span class="logo__nazwa">{site.nazwa}</span>
+    {podpis && (
+      <span class="logo__podpis">
+        {site.podtytul.split(' ').map((s) => <span>{s}</span>)}
+      </span>
+    )}
+  </span>
+</a>

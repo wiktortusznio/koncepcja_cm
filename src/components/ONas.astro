@@ -1,0 +1,91 @@
+---
+import { site } from '../data/site';
+import { u } from '../lib/url';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="sekcja o-firmie" id="o-firmie" aria-labelledby="o-firmie-tytul">
+  <div class="kontener o-firmie__siatka">
+    <div class="o-firmie__media" data-reveal>
+      <Foto name="siedziba" alt="Gotyckie sklepienia krzyżowo-żebrowe w siedzibie CASTELLUM we Wrocławiu" class="foto--luk" sizes="(min-width: 900px) 560px, 100vw" />
+      <p class="o-firmie__podpis">Siedziba – dawny klasztor augustianów-eremitów, Wrocław</p>
+    </div>
+
+    <div class="o-firmie__tresc">
+      <p class="etykieta" data-reveal>O firmie</p>
+      <h2 id="o-firmie-tytul" data-reveal>Inżynierowie i konserwatorzy pod jednym dachem</h2>
+      <div data-reveal>
+        <p class="wstep">
+          Spółkę założyli inżynierowie, konserwatorzy zabytków i menedżerowie. Markę CASTELLUM budujemy
+          od początku {site.rokZalozenia} roku, korzystając z wieloletniego doświadczenia kadry zdobytego
+          w Polsce i za granicą.
+        </p>
+        <p>
+          Jesteśmy jedną z największych firm konserwatorskich w Polsce. W dorobku mamy kompleksowe
+          konserwacje najważniejszych zabytków w kraju – w tym obiektów wpisanych na Listę Pomników Historii
+          i Listę Światowego Dziedzictwa UNESCO. Realizujemy też obiekty nowo wznoszone i prowadzimy
+          generalne wykonawstwo.
+        </p>
+        <p>
+          Nasza siedziba mieści się w zabytkowym skrzydle dawnego gotyckiego klasztoru augustianów-eremitów
+          w centrum wrocławskiego Starego Miasta. Po pieczołowitej renowacji, z zachowanymi gotyckimi
+          sklepieniami krzyżowo-żebrowymi, służy dziś jako obiekt biurowy.
+        </p>
+      </div>
+      <a class="btn btn--obrys" href={u('#kadra')} data-reveal>
+        Poznaj kadrę <Icon name="arrow" size={18} class="btn__strzalka" />
+      </a>
+    </div>
+  </div>
+
+  <div class="kontener">
+    <ul class="statystyki" data-reveal-grupa>
+      {
+        site.statystyki.map((s) => (
+          <li class="statystyka" data-reveal>
+            <p class="statystyka__liczba">
+              {s.przed && <span class="statystyka__przed">{s.przed}</span>}
+              <span data-licznik={s.liczba} data-od={s.od}>{s.liczba}</span>{s.po}
+            </p>
+            <p class="statystyka__opis">{s.opis}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="kontener kadra" id="kadra">
+    <div class="kadra__lewa" data-reveal>
+      <p class="etykieta">Kadra</p>
+      <h3 class="kadra__tytul">Ponad 40-osobowa kadra inżynieryjno-techniczna</h3>
+      <p>
+        Wszyscy kierownicy budów i robót mają uprawnienia budowlane i konserwatorskie, wielu również
+        projektowe oraz specjalistyczne – technologiczne i menedżerskie. Doświadczenie zdobywali także za
+        granicą, m.in. w Anglii, Niemczech, Czechach i Austrii.
+      </p>
+      <ul class="kadra__sklad">
+        {site.kadra.sklad.map((k) => <li>{k}</li>)}
+      </ul>
+    </div>
+    <div class="kadra__prawa" data-reveal>
+      <p class="kadra__zarzad-tytul">Zarząd</p>
+      <ul class="zarzad">
+        {
+          site.kadra.zarzad.map((z) => (
+            <li>
+              <span class="zarzad__imie">{z.imie}</span>
+              <span class="zarzad__funkcja">{z.funkcja}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="kadra__przypis">
+        Absolwenci Wydziału Budownictwa Politechniki Wrocławskiej z uprawnieniami budowlanymi i konserwatorskimi.
+      </p>
+      <a class="link-strzalka" href={u(site.zaslepki.kariera)}>
+        Kariera w CASTELLUM <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

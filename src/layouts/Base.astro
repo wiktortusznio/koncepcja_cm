@@ -1,0 +1,66 @@
+---
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+import { u } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.seo.title, description = site.seo.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL(u('zdjecia/hero-dworzec.jpg'), Astro.site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: site.pelnaNazwa,
+  description: site.seo.description,
+  telephone: site.telefon,
+  faxNumber: site.faks,
+  email: site.email,
+  foundingDate: String(site.rokZalozenia),
+  areaServed: 'PL',
+  address: { '@type': 'PostalAddress', addressLocality: 'Wrocław', addressCountry: 'PL' },
+  department: site.oddzialy
+    .filter((o) => o.adres)
+    .map((o) => ({
+      '@type': 'GeneralContractor',
+      name: `${site.nazwa} – oddział ${o.nazwa}`,
+      telephone: o.telefon,
+      email: o.email,
+      address: { '@type': 'PostalAddress', streetAddress: o.adres, addressLocality: o.nazwa, addressCountry: 'PL' },
+    })),
+  makesOffer: site.zakres.map((z) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: z.tytul } })),
+};
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
+    <meta name="theme-color" content="#23262A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <slot />
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

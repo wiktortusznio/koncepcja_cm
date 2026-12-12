@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Stopka from '../components/Stopka.astro';
+import { site } from '../data/site';
+import { u } from '../lib/url';
+---
+
+<Base title="Polityka prywatności – CASTELLUM (koncepcja)" description="Informacja o polityce prywatności w koncepcji nowej strony CASTELLUM.">
+  <Header />
+  <main id="tresc" tabindex="-1" class="sekcja strona-tekst">
+    <div class="kontener kontener--waski">
+      <p class="etykieta">Informacja</p>
+      <h1>Polityka prywatności</h1>
+      <p>
+        To jest wstępna koncepcja nowej strony. Formularz kontaktowy działa tu w trybie demonstracyjnym
+        i <strong>nie wysyła ani nie zapisuje żadnych danych</strong>.
+      </p>
+      <p>
+        Pełna treść polityki prywatności (administrator danych, cele i podstawy przetwarzania, prawa osób)
+        zostanie przygotowana razem z {site.pelnaNazwa} przed uruchomieniem strony.
+        <span class="do-uzupelnienia">[DO UZUPEŁNIENIA]</span>
+      </p>
+      <p><a class="link-strzalka" href={u('')}>Wróć na stronę główną</a></p>
+    </div>
+  </main>
+  <Stopka />
+</Base>

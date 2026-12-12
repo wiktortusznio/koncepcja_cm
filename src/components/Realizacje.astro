@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site';
+import { realizacje } from '../data/realizacje';
+import { u } from '../lib/url';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+
+const filtry = [
+  { id: 'zabytkowe', etykieta: 'Obiekty zabytkowe' },
+  { id: 'nowe', etykieta: 'Nowo wznoszone' },
+];
+const domyslny = 'zabytkowe';
+---
+
+<section class="sekcja sekcja--ciemna realizacje" id="realizacje" aria-labelledby="realizacje-tytul">
+  <svg class="zebra" viewBox="0 0 600 300" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMin slice">
+    <path d="M0 300 C0 140 140 20 300 0 C460 20 600 140 600 300" />
+    <path d="M300 0 L300 300 M0 300 L600 0 M0 0 L600 300" />
+    <path d="M80 300 C80 170 190 60 300 40 C410 60 520 170 520 300" />
+  </svg>
+  <div class="kontener">
+    <div class="realizacje__gora">
+      <div data-reveal>
+        <p class="etykieta etykieta--jasna">Realizacje</p>
+        <h2 id="realizacje-tytul">Doświadczenie z ponad stu inwestycji w kraju i za granicą</h2>
+      </div>
+      <div class="filtr" role="group" aria-label="Filtruj realizacje" data-reveal>
+        {
+          filtry.map((f) => (
+            <button class="filtr__przycisk" type="button" aria-pressed={f.id === domyslny ? 'true' : 'false'} data-filtr={f.id}>
+              {f.etykieta}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="karty-realizacje" data-karty-realizacje aria-live="polite">
+      {
+        realizacje.map((r) => (
+          <li class="karta-realizacja" data-kategoria={r.kategoria} hidden={r.kategoria !== domyslny}>
+            <div class="karta-realizacja__foto">
+              <Foto name={r.foto} alt={`${r.nazwa}, ${r.miejsce}`} sizes="(min-width: 1100px) 300px, (min-width: 700px) 50vw, 100vw" />
+              {r.unesco && <span class="odznaka-unesco">UNESCO</span>}
+            </div>
+            <div class="karta-realizacja__tresc">
+              <p class="karta-realizacja__miejsce">
+                <Icon name="pin" size={15} /> {r.miejsce}
+              </p>
+              <h3 class="karta-realizacja__tytul">{r.nazwa}</h3>
+              {r.opis && <p class="karta-realizacja__opis">{r.opis}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="realizacje__dol">
+      <a class="btn btn--obrys btn--na-ciemnym" href={u(site.zaslepki.wszystkieRealizacje)}>
+        Wszystkie realizacje <Icon name="arrow" size={18} class="btn__strzalka" />
+      </a>
+    </div>
+  </div>
+</section>

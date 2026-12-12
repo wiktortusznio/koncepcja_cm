@@ -1,0 +1,70 @@
+---
+import { site } from '../data/site';
+import { u } from '../lib/url';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const rok = new Date().getFullYear();
+---
+
+<footer class="stopka">
+  <div class="kontener stopka__siatka">
+    <div class="stopka__marka">
+      <Logo jasny />
+      <p class="stopka__haslo">{site.haslo}.</p>
+      {
+        site.facebook ? (
+          <a class="stopka__fb" href={site.facebook} rel="noopener" target="_blank">
+            <Icon name="facebook" size={20} /> Facebook <span class="sr-only">(nowe okno)</span>
+          </a>
+        ) : (
+          <p class="stopka__fb">
+            <Icon name="facebook" size={20} /> Facebook <span class="do-uzupelnienia">[DO UZUPEŁNIENIA: link]</span>
+          </p>
+        )
+      }
+    </div>
+
+    <nav class="stopka__kolumna" aria-label="Stopka – sekcje">
+      <p class="stopka__tytul">Strona</p>
+      <ul>
+        {site.nawigacja.map((n) => <li><a href={u(n.href)}>{n.etykieta}</a></li>)}
+        <li><a href={u('#aktualnosci')}>Aktualności</a></li>
+      </ul>
+    </nav>
+
+    <div class="stopka__kolumna">
+      <p class="stopka__tytul">Firma</p>
+      <ul>
+        <li><a href={u(site.zaslepki.kariera)}>Kariera</a></li>
+        <li><a href={u(site.zaslepki.nieprawidlowosci)}>Zgłaszanie nieprawidłowości</a></li>
+        <li><a href={u('polityka-prywatnosci/')}>Polityka prywatności</a></li>
+      </ul>
+    </div>
+
+    <div class="stopka__kolumna stopka__dane">
+      <p class="stopka__tytul">Centrala – Wrocław</p>
+      <p>{site.pelnaNazwa}</p>
+      <p>
+        tel. <a href={site.telefonHref}>{site.telefon}</a><br />
+        faks {site.faks}<br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="kontener stopka__dol">
+    <p>© {rok} {site.pelnaNazwa}</p>
+    <p class="stopka__koncepcja">
+      {site.koncepcja.tekst} <a href={site.koncepcja.link} rel="noopener">witrynownia.com</a>
+    </p>
+  </div>
+</footer>
+
+<div class="pasek-mobilny" aria-label="Szybki kontakt" role="region">
+  <a class="pasek-mobilny__tel" href={site.telefonHref}>
+    <Icon name="phone" size={20} /> Zadzwoń
+  </a>
+  <a class="pasek-mobilny__cta" href={u('#zapytanie')}>
+    Zapytanie ofertowe <Icon name="arrow" size={18} />
+  </a>
+</div>

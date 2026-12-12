@@ -1,0 +1,150 @@
+---
+import { site } from '../data/site';
+import { u } from '../lib/url';
+import Icon from './Icon.astro';
+
+const mapy = (adres: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adres)}`;
+---
+
+<section class="sekcja faq" aria-labelledby="faq-tytul">
+  <div class="kontener faq__siatka">
+    <div class="faq__lewa" data-reveal>
+      <p class="etykieta">Pytania</p>
+      <h2 id="faq-tytul">Najczęstsze pytania inwestorów</h2>
+      <p>Nie ma tu odpowiedzi na Twoje pytanie? Zadzwoń do biura – chętnie porozmawiamy o Twojej inwestycji.</p>
+      <a class="link-strzalka" href={site.telefonHref}><Icon name="phone" size={18} /> {site.telefon}</a>
+    </div>
+
+    <div class="akordeon" data-akordeon data-reveal>
+      {
+        site.faq.map((f, i) => (
+          <div class="akordeon__element">
+            <h3 class="akordeon__naglowek">
+              <button
+                type="button"
+                class="akordeon__przycisk"
+                id={`faq-p-${i}`}
+                aria-expanded={i === 0 ? 'true' : 'false'}
+                aria-controls={`faq-o-${i}`}
+              >
+                <span>{f.pytanie}</span>
+                <span class="akordeon__ikona"><Icon name="plus" size={20} /></span>
+              </button>
+            </h3>
+            <div class="akordeon__panel" id={`faq-o-${i}`} role="region" aria-labelledby={`faq-p-${i}`} hidden={i !== 0}>
+              <p>{f.odpowiedz}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="sekcja sekcja--ciemna kontakt" id="kontakt" aria-labelledby="kontakt-tytul">
+  <div class="kontener">
+    <div class="kontakt__gora" data-reveal>
+      <p class="etykieta etykieta--jasna">Kontakt</p>
+      <h2 id="kontakt-tytul">Porozmawiajmy o Twojej inwestycji</h2>
+    </div>
+
+    <div class="kontakt__siatka">
+      <ul class="oddzialy" data-reveal-grupa>
+        {
+          site.oddzialy.map((o) => (
+            <li class="oddzial" data-reveal>
+              <p class="oddzial__rola">{o.rola}</p>
+              <h3 class="oddzial__nazwa">{o.nazwa}</h3>
+              <p class="oddzial__adres">
+                {o.adres ? o.adres : <span class="do-uzupelnienia">[DO UZUPEŁNIENIA: adres centrali]</span>}
+              </p>
+              {o.opis && <p class="oddzial__opis">{o.opis}</p>}
+              <ul class="oddzial__kontakt">
+                <li>
+                  <Icon name="phone" size={18} />
+                  <a href={o.telefonHref}>
+                    <span class="sr-only">{o.telEtykieta} </span>
+                    {o.telefon}
+                  </a>
+                  {o.telEtykieta === 'tel./faks' && <span class="oddzial__dop">tel./faks</span>}
+                </li>
+                {o.faks && (
+                  <li class="oddzial__faks">
+                    <span class="oddzial__dop">faks</span> {o.faks}
+                  </li>
+                )}
+                <li>
+                  <Icon name="mail" size={18} />
+                  <a href={`mailto:${o.email}`}>{o.email}</a>
+                </li>
+              </ul>
+              {o.adres && (
+                <a class="oddzial__mapa" href={mapy(`${o.adres}`)} target="_blank" rel="noopener">
+                  Otwórz w Mapach <Icon name="external" size={16} />
+                  <span class="sr-only">(nowe okno)</span>
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="formularz-karta" id="zapytanie" data-reveal>
+        <h3 class="formularz-karta__tytul">Zapytanie ofertowe</h3>
+        <p class="formularz-karta__wstep">Opisz krótko obiekt i zakres prac. Odpowiemy z biura centrali.</p>
+        <form class="formularz" data-formularz data-klucz={site.web3formsKey} data-telefon={site.telefon} novalidate>
+          <input type="hidden" name="subject" value="Zapytanie ofertowe – strona CASTELLUM" />
+          <div class="pole pole--ukryte" aria-hidden="true">
+            <label for="f-www">Nie wypełniaj tego pola</label>
+            <input id="f-www" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="formularz__rzad">
+            <div class="pole">
+              <label for="f-imie">Imię i nazwisko / instytucja <span aria-hidden="true">*</span></label>
+              <input id="f-imie" name="name" type="text" autocomplete="name" required aria-describedby="f-imie-blad" />
+              <p class="pole__blad" id="f-imie-blad" hidden>Podaj imię i nazwisko lub nazwę instytucji.</p>
+            </div>
+            <div class="pole">
+              <label for="f-tel">Telefon</label>
+              <input id="f-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+          </div>
+          <div class="formularz__rzad">
+            <div class="pole">
+              <label for="f-email">E-mail <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-blad" />
+              <p class="pole__blad" id="f-email-blad" hidden>Podaj poprawny adres e-mail.</p>
+            </div>
+            <div class="pole">
+              <label for="f-rodzaj">Rodzaj inwestycji</label>
+              <select id="f-rodzaj" name="rodzaj">
+                <option>Obiekt zabytkowy – konserwacja</option>
+                <option>Zaprojektuj i wybuduj / pod klucz</option>
+                <option>Obiekt nowo wznoszony</option>
+                <option>Projekt, badania, program konserwatorski</option>
+                <option>Inne</option>
+              </select>
+            </div>
+          </div>
+          <div class="pole">
+            <label for="f-msg">Obiekt i zakres prac <span aria-hidden="true">*</span></label>
+            <textarea id="f-msg" name="message" rows="5" required aria-describedby="f-msg-blad"></textarea>
+            <p class="pole__blad" id="f-msg-blad" hidden>Opisz krótko obiekt i zakres prac.</p>
+          </div>
+          <div class="pole pole--zgoda">
+            <input id="f-zgoda" name="zgoda" type="checkbox" required aria-describedby="f-zgoda-blad" />
+            <label for="f-zgoda">
+              Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie. Szczegóły w
+              <a href={u('polityka-prywatnosci/')}>polityce prywatności</a>. <span aria-hidden="true">*</span>
+            </label>
+            <p class="pole__blad" id="f-zgoda-blad" hidden>Zaznacz zgodę, abyśmy mogli odpowiedzieć.</p>
+          </div>
+          <button class="btn btn--glowny btn--pelny-mobile" type="submit">
+            Wyślij zapytanie <Icon name="arrow" size={18} class="btn__strzalka" />
+          </button>
+          <p class="formularz__komunikat" role="status" aria-live="polite" data-komunikat hidden></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

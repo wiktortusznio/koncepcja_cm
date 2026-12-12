@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+
+const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+const wpisy = site.aktualnosci.map((a) => ({ ...a, dataTekst: fmt.format(new Date(a.data)) }));
+const wyrozniony = wpisy.find((w) => w.wyrozniony)!;
+const pozostale = wpisy.filter((w) => !w.wyrozniony).sort((a, b) => b.data.localeCompare(a.data));
+---
+
+<section class="sekcja sekcja--kamien aktualnosci" id="aktualnosci" aria-labelledby="aktualnosci-tytul">
+  <div class="kontener">
+    <div class="naglowek-dzielony naglowek-dzielony--niski" data-reveal>
+      <div>
+        <p class="etykieta">Aktualności</p>
+        <h2 id="aktualnosci-tytul">Z życia firmy</h2>
+      </div>
+    </div>
+
+    <div class="aktualnosci__siatka" data-reveal-grupa>
+      <article class="wpis wpis--duzy" data-reveal>
+        <div class="wpis__foto">
+          <Foto name={wyrozniony.foto!} alt="Bastion Sakwowy we Wrocławiu po rewitalizacji" sizes="(min-width: 900px) 700px, 100vw" />
+        </div>
+        <div class="wpis__tresc">
+          <time datetime={wyrozniony.data} class="wpis__data">{wyrozniony.dataTekst}</time>
+          <h3 class="wpis__tytul">{wyrozniony.tytul}</h3>
+          <a class="link-strzalka" href="#aktualnosci">
+            Czytaj więcej <span class="sr-only">: {wyrozniony.tytul}</span><Icon name="arrow" size={18} />
+          </a>
+        </div>
+      </article>
+
+      <div class="aktualnosci__boczne">
+        {
+          pozostale.map((w) => (
+            <article class="wpis wpis--maly" data-reveal>
+              <time datetime={w.data} class="wpis__data">{w.dataTekst}</time>
+              <h3 class="wpis__tytul">{w.tytul}</h3>
+              <a class="link-strzalka" href="#aktualnosci">
+                Czytaj więcej <span class="sr-only">: {w.tytul}</span><Icon name="arrow" size={18} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

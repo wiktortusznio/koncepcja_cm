@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+import { u } from '../lib/url';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="sekcja sekcja--kamien zakres" id="zakres" aria-labelledby="zakres-tytul">
+  <div class="kontener">
+    <div class="naglowek-dzielony">
+      <div data-reveal>
+        <p class="etykieta">Zakres działalności</p>
+        <h2 id="zakres-tytul">Od badań i&nbsp;projektu po obiekt pod klucz</h2>
+      </div>
+      <div class="naglowek-dzielony__prawa" data-reveal>
+        <p>
+          Prowadzimy kompleksowe konserwacje zabytków i generalne wykonawstwo. Współpracujemy z najlepszymi
+          pracowniami projektowymi, zespołami badawczymi i konserwatorskimi.
+        </p>
+        <a class="btn btn--glowny" href={u('#zapytanie')}>
+          Zapytaj o realizację <Icon name="arrow" size={18} class="btn__strzalka" />
+        </a>
+      </div>
+    </div>
+
+    <ul class="karty-zakres" data-reveal-grupa>
+      {
+        site.zakres.map((z) => (
+          <li class="karta-zakres" data-reveal>
+            <div class="karta-zakres__foto">
+              <Foto name={z.foto} alt={z.alt} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
+            </div>
+            <div class="karta-zakres__tresc">
+              <span class="karta-zakres__ikona">
+                <Icon name={z.ikona} size={26} />
+              </span>
+              <h3 class="karta-zakres__tytul">{z.tytul}</h3>
+              <p>{z.tekst}</p>
+              <p class="tag">{z.tag}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
