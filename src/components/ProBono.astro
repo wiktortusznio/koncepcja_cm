@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="sekcja sekcja--ciemna pro-bono" aria-labelledby="pro-bono-tytul">
+  <div class="kontener pro-bono__siatka">
+    <div class="pro-bono__lewa" data-reveal>
+      <p class="etykieta etykieta--jasna">Pro bono</p>
+      <h2 id="pro-bono-tytul" class="pro-bono__tytul">Dziedzictwo chronimy także poza kontraktami</h2>
+      <p>
+        Wspieramy organizacje działające na rzecz ochrony dziedzictwa i organizujemy szkolenia
+        w tradycyjnych zawodach konserwatorskich.
+      </p>
+    </div>
+    <ol class="pro-bono__lista" data-reveal-grupa>
+      {
+        site.proBono.map((p, i) => (
+          <li data-reveal>
+            <span class="pro-bono__nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="pro-bono__nazwa">{p.tytul}</h3>
+              <p>{p.tekst}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

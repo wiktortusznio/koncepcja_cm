@@ -1,0 +1,80 @@
+---
+import { site } from '../data/site';
+import { u } from '../lib/url';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+---
+
+<div class="pasek-koncepcji" id="top">
+  <div class="kontener">
+    <p>
+      {site.koncepcja.tekst}
+      <a href={site.koncepcja.link} rel="noopener">witrynownia.com</a>
+    </p>
+  </div>
+</div>
+
+<header class="naglowek" data-naglowek>
+  <div class="kontener naglowek__wnetrze">
+    <Logo />
+    <nav class="nav" aria-label="Główna nawigacja">
+      <ul class="nav__lista">
+        {site.nawigacja.map((n) => (
+          <li><a href={u(n.href)}>{n.etykieta}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="naglowek__akcje">
+      <a class="naglowek__tel" href={site.telefonHref}>
+        <Icon name="phone" size={18} />
+        <span>{site.telefon}</span>
+      </a>
+      <a class="btn btn--glowny btn--maly naglowek__cta" href={u('#zapytanie')}>
+        Zapytanie ofertowe <Icon name="arrow" size={18} class="btn__strzalka" />
+      </a>
+      <button
+        class="hamburger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="panel-menu"
+        aria-label="Otwórz menu"
+        data-menu-otworz
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="panel" id="panel-menu" data-panel hidden>
+  <div class="panel__tlo" data-menu-zamknij></div>
+  <div class="panel__wnetrze" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="panel__gora">
+      <Logo podpis={false} />
+      <button class="hamburger hamburger--zamknij" type="button" aria-label="Zamknij menu" data-menu-zamknij>
+        <Icon name="close" />
+      </button>
+    </div>
+    <nav aria-label="Menu mobilne">
+      <ul class="panel__lista">
+        {site.nawigacja.map((n, i) => (
+          <li>
+            <a href={u(n.href)} data-menu-link>
+              <span class="panel__nr">{String(i + 1).padStart(2, '0')}</span>
+              {n.etykieta}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="panel__dol">
+      <a class="btn btn--glowny btn--pelny" href={u('#zapytanie')} data-menu-link>
+        Zapytanie ofertowe <Icon name="arrow" size={18} class="btn__strzalka" />
+      </a>
+      <a class="btn btn--obrys btn--pelny" href={site.telefonHref}>
+        <Icon name="phone" size={18} /> {site.telefon}
+      </a>
+      <a class="panel__mail" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+---
+import { site } from '../data/site';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="sekcja atuty" aria-labelledby="atuty-tytul">
+  <div class="kontener">
+    <div class="atuty__gora" data-reveal>
+      <p class="etykieta">Dlaczego CASTELLUM</p>
+      <h2 id="atuty-tytul">Skala generalnego wykonawcy, staranność pracowni konserwatorskiej</h2>
+    </div>
+
+    <div class="bento" data-reveal-grupa>
+      <div class="bento__kafel bento__kafel--liczba" data-reveal>
+        <p class="bento__liczba"><span data-licznik="100" data-od="0">100</span>+</p>
+        <p class="bento__opis">kompleksowo zrealizowanych inwestycji w kraju i za granicą</p>
+      </div>
+
+      <div class="bento__kafel bento__kafel--lista" data-reveal>
+        <ul class="lista-atutow">
+          {
+            site.atuty.map((a) => (
+              <li>
+                <span class="lista-atutow__ikona"><Icon name={a.ikona} size={24} /></span>
+                <span>{a.tekst}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="bento__kafel bento__kafel--foto" data-reveal>
+        <Foto name="hero-wojanow" alt="Pałac Wojanów w Kotlinie Jeleniogórskiej" sizes="(min-width: 900px) 600px, 100vw" />
+        <p class="bento__podpis">Pałac Wojanów · Kotlina Jeleniogórska</p>
+      </div>
+
+      <div class="bento__kafel bento__kafel--unesco" data-reveal>
+        <Icon name="arch" size={34} />
+        <p class="bento__tytul">UNESCO i Pomniki Historii</p>
+        <p>Kompleksowe konserwacje obiektów z Listy Światowego Dziedzictwa UNESCO i Listy Pomników Historii.</p>
+      </div>
+
+      <div class="bento__kafel bento__kafel--lokalizacje" data-reveal>
+        <p class="bento__male">3 lokalizacje</p>
+        <p class="bento__miasta">
+          {site.oddzialy.map((o, i) => (
+            <>
+              {i > 0 && <span class="bento__kropka" aria-hidden="true">·</span>}
+              <span>{o.nazwa}</span>
+            </>
+          ))}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

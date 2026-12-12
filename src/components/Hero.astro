@@ -1,0 +1,101 @@
+---
+import { site } from '../data/site';
+import { hero } from '../data/realizacje';
+import { u } from '../lib/url';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="hero" aria-labelledby="hero-tytul">
+  <div
+    class="hero__slider"
+    aria-roledescription="karuzela"
+    aria-label="Wybrane realizacje CASTELLUM"
+    data-slider
+  >
+    <div class="hero__slajdy" aria-live="off" data-slajdy>
+      {
+        hero.map((r, i) => (
+          <div
+            class:list={['hero__slajd', { 'is-aktywny': i === 0 }]}
+            role="group"
+            aria-roledescription="slajd"
+            aria-label={`${i + 1} z ${hero.length}: ${r.nazwa}, ${r.miejsce}`}
+            aria-hidden={i === 0 ? 'false' : 'true'}
+            data-slajd
+            data-podpis={r.nazwa}
+            data-miejsce={r.miejsce}
+          >
+            <Foto name={r.foto} alt={`${r.nazwa}, ${r.miejsce} – realizacja CASTELLUM`} eager={i === 0} class="foto--hero" />
+          </div>
+        ))
+      }
+    </div>
+    <div class="hero__cien" aria-hidden="true"></div>
+  </div>
+
+  <div class="kontener hero__siatka">
+    <div class="hero__tresc">
+      <p class="plakietka">Od {site.rokZalozenia} roku</p>
+      <h1 id="hero-tytul" class="hero__tytul">
+        Przywracamy dawny blask <span class="hero__akcent">najważniejszym zabytkom</span> w&nbsp;Polsce
+      </h1>
+      <p class="hero__lead">
+        Jedna z największych firm konserwatorskich w Polsce. Łączymy tradycyjne techniki konserwatorskie
+        z nowoczesnymi technologiami – od badań i projektu po realizację pod klucz.
+      </p>
+      <div class="hero__przyciski">
+        <a class="btn btn--glowny" href={u('#realizacje')}>
+          Zobacz realizacje <Icon name="arrow" size={18} class="btn__strzalka" />
+        </a>
+        <a class="btn btn--obrys btn--na-ciemnym" href={u('#zapytanie')}>Zapytanie ofertowe</a>
+      </div>
+    </div>
+
+    <ul class="hero__atuty" aria-label="Najważniejsze atuty">
+      {
+        site.atutyHero.map((a) => (
+          <li class="hero__atut">
+            <Icon name={a.ikona} size={28} />
+            <div>
+              <p class="hero__atut-tytul">{a.tytul}</p>
+              <p class="hero__atut-tekst">{a.tekst}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="kontener hero__dol">
+    <div class="hero__sterowanie">
+      <button class="hero__strzalka" type="button" aria-label="Poprzednie zdjęcie" data-poprz>
+        <Icon name="arrow-left" size={20} />
+      </button>
+      <div class="hero__kropki" role="group" aria-label="Wybierz zdjęcie">
+        {
+          hero.map((r, i) => (
+            <button
+              class="hero__kropka"
+              type="button"
+              aria-label={`Zdjęcie ${i + 1}: ${r.nazwa}`}
+              aria-current={i === 0 ? 'true' : undefined}
+              data-kropka={i}
+            />
+          ))
+        }
+      </div>
+      <button class="hero__strzalka" type="button" aria-label="Następne zdjęcie" data-nast>
+        <Icon name="arrow" size={20} />
+      </button>
+      <button class="hero__strzalka hero__pauza" type="button" aria-label="Wstrzymaj automatyczne przewijanie" data-pauza>
+        <span class="ikona-pauza"><Icon name="pause" size={18} /></span>
+        <span class="ikona-play"><Icon name="play" size={16} /></span>
+      </button>
+    </div>
+    <p class="hero__podpis" data-podpis-pole>
+      <span class="hero__podpis-nazwa">{hero[0].nazwa}</span>
+      <span class="hero__podpis-miejsce">{hero[0].miejsce}</span>
+    </p>
+  </div>
+</section>

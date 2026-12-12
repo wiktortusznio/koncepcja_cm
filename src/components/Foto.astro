@@ -1,0 +1,68 @@
+---
+// Zdjęcie z public/zdjecia/. Jeśli pliku jeszcze nie ma – elegancka zaślepka.
+// Po wgraniu pliku (np. hero-dworzec.jpg) i ponownym zbudowaniu zdjęcie pojawia się samo.
+// Obsługiwane: nazwa.webp / .jpg / .jpeg / .png oraz opcjonalnie nazwa-800.webp + nazwa-1600.webp.
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { u } from '../lib/url';
+
+interface Props {
+  name: string;
+  alt: string;
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+}
+const { name, alt, eager = false, sizes = '100vw', class: cls = '' } = Astro.props;
+
+const dir = path.join(process.cwd(), 'public', 'zdjecia');
+const base = name.replace(/\.(jpe?g|png|webp)$/i, '');
+let file: string | null = null;
+for (const ext of ['webp', 'jpg', 'jpeg', 'png', 'JPG', 'JPEG']) {
+  if (fs.existsSync(path.join(dir, `${base}.${ext}`))) {
+    file = `${base}.${ext}`;
+    break;
+  }
+}
+
+let width = 1600;
+let height = 1067;
+let low = false;
+let srcset: string | undefined;
+if (file) {
+  try {
+    const meta = await sharp(path.join(dir, file)).metadata();
+    width = meta.width ?? width;
+    height = meta.height ?? height;
+    low = width < 1200; // mała rozdzielczość – mocniejsze przyciemnienie tam, gdzie zdjęcie jest duże
+  } catch {}
+  const s800 = path.join(dir, `${base}-800.webp`);
+  const s1600 = path.join(dir, `${base}-1600.webp`);
+  if (fs.existsSync(s800) && fs.existsSync(s1600)) {
+    srcset = `${u(`zdjecia/${base}-800.webp`)} 800w, ${u(`zdjecia/${base}-1600.webp`)} 1600w`;
+  }
+}
+---
+
+<span class:list={['foto', cls, { 'foto--brak': !file, 'foto--low': low }]}>
+  {
+    file ? (
+      <img
+        src={u(`zdjecia/${file}`)}
+        srcset={srcset}
+        sizes={srcset ? sizes : undefined}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    ) : (
+      <span class="foto__zaslepka" role="img" aria-label={alt}>
+        <span class="foto__plik" aria-hidden="true">{base}.jpg</span>
+      </span>
+    )
+  }
+</span>
