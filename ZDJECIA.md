@@ -11,7 +11,7 @@ Dopóki pliku brak, dane miejsce na stronie się nie pokazuje (bez zaślepek).
 
 ## Stan na teraz
 
-**Są (10):** hero-dworzec, hero-krzeszow, hero-jatki, hero-termy, hero-wojanow, lubiaz, politechnika-a1,
+**Są (11):** hero-dworzec, hero-krzeszow, hero-jatki, hero-termy, hero-wojanow1 (Pałac Wojanów), lubiaz, politechnika-a1,
 rynek6, swidnica-dzwonnica, wieza-piastowska (wszystkie .webp).
 
 **Brakuje (6) – na stronie ich nie ma, miejsca same się ukrywają:** hero-muzeum-warszawy,
@@ -22,8 +22,7 @@ Po wgraniu któregoś z nich pojawi się samo (slider, realizacje, aktualności,
 dlatego mocno przyciemnione i rozmyte (tło), w kartach realizacji wyglądają poprawnie.
 Wersje min. 1920 px szerokości (do slidera) bardzo poprawią odbiór strony.
 
-**Uwaga – hero-wojanow.webp** przedstawia kościół, a nie Pałac Wojanów, więc nie jest używane.
-Jeśli to pomyłka pliku – wgraj właściwe zdjęcie pałacu pod tą nazwą i dopisz slajd w `src/data/realizacje.ts`.
+**hero-wojanow.webp** przedstawia kościół, nie pałac – nie jest używany (można usunąć). Pałac Wojanów to `hero-wojanow1.webp`.
 
 ## Pełna lista
 
@@ -31,7 +30,7 @@ Jeśli to pomyłka pliku – wgraj właściwe zdjęcie pałacu pod tą nazwą i 
 |---|---|---|---|
 | hero-dworzec.jpg | 16:9 (1920 px) | slider, realizacje | Dworzec Główny PKP we Wrocławiu |
 | hero-krzeszow.jpg | 16:9 (1920 px) | slider, zakres, realizacje | Bazylika Wniebowzięcia NMP w Krzeszowie |
-| hero-wojanow.jpg | 16:9 (1920 px) | slider, sekcja „Dlaczego” | Pałac Wojanów, Kotlina Jeleniogórska |
+| hero-wojanow1.jpg | 16:9 (1920 px) | slider | Pałac Wojanów, Kotlina Jeleniogórska |
 | hero-termy.jpg | 16:9 (1920 px) | slider | Termy Cieplickie, Cieplice – Jelenia Góra |
 | hero-muzeum-warszawy.jpg | 16:9 (1920 px) | slider, zakres | Muzeum Warszawy |
 | hero-jatki.jpg | 16:9 (1920 px) | slider | Kamienica Jatki, ul. Malarska, Wrocław |

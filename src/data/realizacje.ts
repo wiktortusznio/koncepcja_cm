@@ -10,10 +10,11 @@ export type Realizacja = {
 };
 
 // Slider w hero – pokazują się tylko slajdy, których zdjęcie jest w public/zdjecia/.
-// Pałac Wojanów celowo pominięty: plik hero-wojanow.webp przedstawia kościół, nie pałac – do wyjaśnienia.
+// Pałac Wojanów: właściwe zdjęcie to hero-wojanow1 (hero-wojanow.webp przedstawia kościół – nieużywane).
 export const hero: Realizacja[] = [
   { nazwa: 'Dworzec Główny PKP', miejsce: 'Wrocław', foto: 'hero-dworzec', kategoria: 'zabytkowe' },
   { nazwa: 'Bazylika Wniebowzięcia NMP', miejsce: 'Krzeszów', foto: 'hero-krzeszow', kategoria: 'zabytkowe' },
+  { nazwa: 'Pałac Wojanów', miejsce: 'Kotlina Jeleniogórska', foto: 'hero-wojanow1', kategoria: 'zabytkowe' },
   { nazwa: 'Termy Cieplickie', miejsce: 'Cieplice – Jelenia Góra', foto: 'hero-termy', kategoria: 'zabytkowe' },
   { nazwa: 'Muzeum Warszawy', miejsce: 'Warszawa', foto: 'hero-muzeum-warszawy', kategoria: 'zabytkowe' },
   { nazwa: 'Kamienica Jatki', miejsce: 'ul. Malarska, Wrocław', foto: 'hero-jatki', kategoria: 'zabytkowe' },
