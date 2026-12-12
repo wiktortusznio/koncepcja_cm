@@ -4,12 +4,18 @@ import { realizacje } from '../data/realizacje';
 import { u } from '../lib/url';
 import Foto from './Foto.astro';
 import Icon from './Icon.astro';
+import { maZdjecie } from '../lib/zdjecia';
 
 const filtry = [
   { id: 'zabytkowe', etykieta: 'Obiekty zabytkowe' },
   { id: 'nowe', etykieta: 'Nowo wznoszone' },
 ];
 const domyslny = 'zabytkowe';
+// Zabytki: tylko ze zdjęciem (maks. 8). Nowe obiekty: ze zdjęciem albo jako karta tekstowa.
+const lista = [
+  ...realizacje.filter((r) => r.kategoria === 'zabytkowe' && maZdjecie(r.foto)).slice(0, 8),
+  ...realizacje.filter((r) => r.kategoria === 'nowe'),
+].map((r) => ({ ...r, jestFoto: maZdjecie(r.foto) }));
 ---
 
 <section class="sekcja sekcja--ciemna realizacje" id="realizacje" aria-labelledby="realizacje-tytul">
@@ -37,12 +43,16 @@ const domyslny = 'zabytkowe';
 
     <ul class="karty-realizacje" data-karty-realizacje aria-live="polite">
       {
-        realizacje.map((r) => (
-          <li class="karta-realizacja" data-kategoria={r.kategoria} hidden={r.kategoria !== domyslny}>
-            <div class="karta-realizacja__foto">
-              <Foto name={r.foto} alt={`${r.nazwa}, ${r.miejsce}`} sizes="(min-width: 1100px) 300px, (min-width: 700px) 50vw, 100vw" />
-              {r.unesco && <span class="odznaka-unesco">UNESCO</span>}
-            </div>
+        lista.map((r) => (
+          <li class:list={['karta-realizacja', { 'karta-realizacja--tekst': !r.jestFoto }]} data-kategoria={r.kategoria} hidden={r.kategoria !== domyslny}>
+            {r.jestFoto ? (
+              <div class="karta-realizacja__foto">
+                <Foto name={r.foto} alt={`${r.nazwa}, ${r.miejsce}`} sizes="(min-width: 1100px) 300px, (min-width: 700px) 50vw, 100vw" />
+                {r.unesco && <span class="odznaka-unesco">UNESCO</span>}
+              </div>
+            ) : (
+              <span class="karta-realizacja__ikona"><Icon name="building" size={28} /></span>
+            )}
             <div class="karta-realizacja__tresc">
               <p class="karta-realizacja__miejsce">
                 <Icon name="pin" size={15} /> {r.miejsce}

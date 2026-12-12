@@ -2,6 +2,8 @@
 import { site } from '../data/site';
 import Foto from './Foto.astro';
 import Icon from './Icon.astro';
+import { maZdjecie } from '../lib/zdjecia';
+const foto = maZdjecie('hero-krzeszow');
 ---
 
 <section class="sekcja atuty" aria-labelledby="atuty-tytul">
@@ -11,7 +13,7 @@ import Icon from './Icon.astro';
       <h2 id="atuty-tytul">Skala generalnego wykonawcy, staranność pracowni konserwatorskiej</h2>
     </div>
 
-    <div class="bento" data-reveal-grupa>
+    <div class:list={['bento', { 'bento--bez-foto': !foto }]} data-reveal-grupa>
       <div class="bento__kafel bento__kafel--liczba" data-reveal>
         <p class="bento__liczba"><span data-licznik="100" data-od="0">100</span>+</p>
         <p class="bento__opis">kompleksowo zrealizowanych inwestycji w kraju i za granicą</p>
@@ -30,10 +32,14 @@ import Icon from './Icon.astro';
         </ul>
       </div>
 
-      <div class="bento__kafel bento__kafel--foto" data-reveal>
-        <Foto name="hero-wojanow" alt="Pałac Wojanów w Kotlinie Jeleniogórskiej" sizes="(min-width: 900px) 600px, 100vw" />
-        <p class="bento__podpis">Pałac Wojanów · Kotlina Jeleniogórska</p>
-      </div>
+      {
+        foto && (
+          <div class="bento__kafel bento__kafel--foto" data-reveal>
+            <Foto name="hero-krzeszow" alt="Bazylika Wniebowzięcia NMP w Krzeszowie" sizes="(min-width: 900px) 600px, 100vw" />
+            <p class="bento__podpis">Bazylika Wniebowzięcia NMP · Krzeszów</p>
+          </div>
+        )
+      }
 
       <div class="bento__kafel bento__kafel--unesco" data-reveal>
         <Icon name="arch" size={34} />

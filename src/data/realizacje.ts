@@ -9,17 +9,18 @@ export type Realizacja = {
   unesco?: boolean;
 };
 
-// Slider w hero
+// Slider w hero – pokazują się tylko slajdy, których zdjęcie jest w public/zdjecia/.
+// Pałac Wojanów celowo pominięty: plik hero-wojanow.webp przedstawia kościół, nie pałac – do wyjaśnienia.
 export const hero: Realizacja[] = [
   { nazwa: 'Dworzec Główny PKP', miejsce: 'Wrocław', foto: 'hero-dworzec', kategoria: 'zabytkowe' },
   { nazwa: 'Bazylika Wniebowzięcia NMP', miejsce: 'Krzeszów', foto: 'hero-krzeszow', kategoria: 'zabytkowe' },
-  { nazwa: 'Pałac Wojanów', miejsce: 'Kotlina Jeleniogórska', foto: 'hero-wojanow', kategoria: 'zabytkowe' },
   { nazwa: 'Termy Cieplickie', miejsce: 'Cieplice – Jelenia Góra', foto: 'hero-termy', kategoria: 'zabytkowe' },
   { nazwa: 'Muzeum Warszawy', miejsce: 'Warszawa', foto: 'hero-muzeum-warszawy', kategoria: 'zabytkowe' },
   { nazwa: 'Kamienica Jatki', miejsce: 'ul. Malarska, Wrocław', foto: 'hero-jatki', kategoria: 'zabytkowe' },
 ];
 
-// Sekcja „Realizacje”
+// Sekcja „Realizacje”: obiekty zabytkowe pokazują się tylko ze zdjęciem;
+// obiekty nowo wznoszone – ze zdjęciem albo jako karta tekstowa.
 export const realizacje: Realizacja[] = [
   {
     nazwa: 'Dworzec Główny PKP',
@@ -66,6 +67,12 @@ export const realizacje: Realizacja[] = [
     nazwa: 'Wieża Piastowska',
     miejsce: 'Opole',
     foto: 'wieza-piastowska',
+    kategoria: 'zabytkowe',
+  },
+  {
+    nazwa: 'Kamienica Jatki',
+    miejsce: 'ul. Malarska, Wrocław',
+    foto: 'hero-jatki',
     kategoria: 'zabytkowe',
   },
   {

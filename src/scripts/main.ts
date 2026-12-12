@@ -59,7 +59,7 @@ if (panel && otworz) {
 
 /* ---------- Slider w hero ---------- */
 const slider = document.querySelector<HTMLElement>('[data-slider]');
-if (slider) {
+if (slider && slider.closest('section')?.querySelector('[data-pauza]')) {
   const sekcja = slider.closest('section')!;
   const slajdy = Array.from(slider.querySelectorAll<HTMLElement>('[data-slajd]'));
   const kropki = Array.from(sekcja.querySelectorAll<HTMLButtonElement>('[data-kropka]'));

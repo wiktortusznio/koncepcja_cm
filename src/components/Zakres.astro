@@ -1,7 +1,6 @@
 ---
 import { site } from '../data/site';
 import { u } from '../lib/url';
-import Foto from './Foto.astro';
 import Icon from './Icon.astro';
 ---
 
@@ -25,19 +24,17 @@ import Icon from './Icon.astro';
 
     <ul class="karty-zakres" data-reveal-grupa>
       {
-        site.zakres.map((z) => (
+        site.zakres.map((z, i) => (
           <li class="karta-zakres" data-reveal>
-            <div class="karta-zakres__foto">
-              <Foto name={z.foto} alt={z.alt} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
-            </div>
-            <div class="karta-zakres__tresc">
+            <div class="karta-zakres__gora">
               <span class="karta-zakres__ikona">
-                <Icon name={z.ikona} size={26} />
+                <Icon name={z.ikona} size={28} />
               </span>
-              <h3 class="karta-zakres__tytul">{z.tytul}</h3>
-              <p>{z.tekst}</p>
-              <p class="tag">{z.tag}</p>
+              <span class="karta-zakres__nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             </div>
+            <h3 class="karta-zakres__tytul">{z.tytul}</h3>
+            <p>{z.tekst}</p>
+            <p class="tag">{z.tag}</p>
           </li>
         ))
       }

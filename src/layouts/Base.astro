@@ -5,6 +5,7 @@ import '@fontsource/cormorant-garamond/600.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 import { u } from '../lib/url';
+import { plikZdjecia } from '../lib/zdjecia';
 
 interface Props {
   title?: string;
@@ -12,7 +13,8 @@ interface Props {
 }
 const { title = site.seo.title, description = site.seo.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImage = new URL(u('zdjecia/hero-dworzec.jpg'), Astro.site).toString();
+const ogPlik = plikZdjecia('hero-dworzec');
+const ogImage = ogPlik ? new URL(u(`zdjecia/${ogPlik}`), Astro.site).toString() : undefined;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -54,7 +56,7 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>

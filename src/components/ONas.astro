@@ -3,13 +3,29 @@ import { site } from '../data/site';
 import { u } from '../lib/url';
 import Foto from './Foto.astro';
 import Icon from './Icon.astro';
+import { maZdjecie } from '../lib/zdjecia';
+const jestSiedziba = maZdjecie('siedziba');
 ---
 
 <section class="sekcja o-firmie" id="o-firmie" aria-labelledby="o-firmie-tytul">
   <div class="kontener o-firmie__siatka">
     <div class="o-firmie__media" data-reveal>
-      <Foto name="siedziba" alt="Gotyckie sklepienia krzyżowo-żebrowe w siedzibie CASTELLUM we Wrocławiu" class="foto--luk" sizes="(min-width: 900px) 560px, 100vw" />
-      <p class="o-firmie__podpis">Siedziba – dawny klasztor augustianów-eremitów, Wrocław</p>
+      {
+        jestSiedziba ? (
+          <Foto name="siedziba" alt="Gotyckie sklepienia krzyżowo-żebrowe w siedzibie CASTELLUM we Wrocławiu" class="foto--luk" sizes="(min-width: 900px) 560px, 100vw" />
+        ) : (
+          <svg class="sklepienie" viewBox="0 0 400 500" role="img" aria-label="Rysunek gotyckiego sklepienia krzyżowo-żebrowego" focusable="false">
+            <path class="sklepienie__luk" d="M10 495V170C10 85 95 25 200 6C305 25 390 85 390 170V495" />
+            <path d="M40 495V180C40 105 110 55 200 38C290 55 360 105 360 180V495" />
+            <path d="M40 180 L200 300 L360 180 M200 38 L200 300 M40 495 L200 300 L360 495" />
+            <path d="M40 180 Q120 210 200 300 Q280 210 360 180" />
+            <path d="M120 495 L200 300 L280 495 M110 120 L200 300 L290 120" />
+            <circle cx="200" cy="300" r="12" />
+            <path d="M40 495H360" />
+          </svg>
+        )
+      }
+      <p class="o-firmie__podpis">Siedziba – dawny gotycki klasztor augustianów-eremitów, Wrocław</p>
     </div>
 
     <div class="o-firmie__tresc">

@@ -1,11 +1,15 @@
 ---
-// Zdjęcie z public/zdjecia/. Jeśli pliku jeszcze nie ma – elegancka zaślepka.
-// Po wgraniu pliku (np. hero-dworzec.jpg) i ponownym zbudowaniu zdjęcie pojawia się samo.
+// Zdjęcie z public/zdjecia/. Komponenty pokazują je tylko wtedy, gdy plik istnieje
+// (sprawdzenie: maZdjecie() z src/lib/zdjecia.ts). Po wgraniu pliku i ponownym
+// zbudowaniu zdjęcie pojawia się samo.
 // Obsługiwane: nazwa.webp / .jpg / .jpeg / .png oraz opcjonalnie nazwa-800.webp + nazwa-1600.webp.
+// Klasy jakości: foto--mini (< 600 px szer.), foto--low (< 1200 px) – w dużych miejscach
+// takie zdjęcia są przyciemniane i lekko rozmywane, żeby nie było widać pikseli.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { u } from '../lib/url';
+import { plikZdjecia, katalogZdjec } from '../lib/zdjecia';
 
 interface Props {
   name: string;
@@ -16,38 +20,32 @@ interface Props {
 }
 const { name, alt, eager = false, sizes = '100vw', class: cls = '' } = Astro.props;
 
-const dir = path.join(process.cwd(), 'public', 'zdjecia');
+const file = plikZdjecia(name);
 const base = name.replace(/\.(jpe?g|png|webp)$/i, '');
-let file: string | null = null;
-for (const ext of ['webp', 'jpg', 'jpeg', 'png', 'JPG', 'JPEG']) {
-  if (fs.existsSync(path.join(dir, `${base}.${ext}`))) {
-    file = `${base}.${ext}`;
-    break;
-  }
-}
 
 let width = 1600;
 let height = 1067;
-let low = false;
 let srcset: string | undefined;
 if (file) {
   try {
-    const meta = await sharp(path.join(dir, file)).metadata();
+    const meta = await sharp(path.join(katalogZdjec, file)).metadata();
     width = meta.width ?? width;
     height = meta.height ?? height;
-    low = width < 1200; // mała rozdzielczość – mocniejsze przyciemnienie tam, gdzie zdjęcie jest duże
   } catch {}
-  const s800 = path.join(dir, `${base}-800.webp`);
-  const s1600 = path.join(dir, `${base}-1600.webp`);
+  const s800 = path.join(katalogZdjec, `${base}-800.webp`);
+  const s1600 = path.join(katalogZdjec, `${base}-1600.webp`);
   if (fs.existsSync(s800) && fs.existsSync(s1600)) {
     srcset = `${u(`zdjecia/${base}-800.webp`)} 800w, ${u(`zdjecia/${base}-1600.webp`)} 1600w`;
+    width = 1600;
   }
 }
+const mini = file && width < 600;
+const low = file && !mini && width < 1200;
 ---
 
-<span class:list={['foto', cls, { 'foto--brak': !file, 'foto--low': low }]}>
-  {
-    file ? (
+{
+  file && (
+    <span class:list={['foto', cls, { 'foto--mini': mini, 'foto--low': low }]}>
       <img
         src={u(`zdjecia/${file}`)}
         srcset={srcset}
@@ -59,10 +57,6 @@ if (file) {
         decoding="async"
         fetchpriority={eager ? 'high' : undefined}
       />
-    ) : (
-      <span class="foto__zaslepka" role="img" aria-label={alt}>
-        <span class="foto__plik" aria-hidden="true">{base}.jpg</span>
-      </span>
-    )
-  }
-</span>
+    </span>
+  )
+}

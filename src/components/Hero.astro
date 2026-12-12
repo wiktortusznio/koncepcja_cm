@@ -4,6 +4,10 @@ import { hero } from '../data/realizacje';
 import { u } from '../lib/url';
 import Foto from './Foto.astro';
 import Icon from './Icon.astro';
+import { maZdjecie } from '../lib/zdjecia';
+
+const slajdy = hero.filter((r) => maZdjecie(r.foto));
+const pierwszy = slajdy[0];
 ---
 
 <section class="hero" aria-labelledby="hero-tytul">
@@ -15,12 +19,12 @@ import Icon from './Icon.astro';
   >
     <div class="hero__slajdy" aria-live="off" data-slajdy>
       {
-        hero.map((r, i) => (
+        slajdy.map((r, i) => (
           <div
             class:list={['hero__slajd', { 'is-aktywny': i === 0 }]}
             role="group"
             aria-roledescription="slajd"
-            aria-label={`${i + 1} z ${hero.length}: ${r.nazwa}, ${r.miejsce}`}
+            aria-label={`${i + 1} z ${slajdy.length}: ${r.nazwa}, ${r.miejsce}`}
             aria-hidden={i === 0 ? 'false' : 'true'}
             data-slajd
             data-podpis={r.nazwa}
@@ -68,13 +72,14 @@ import Icon from './Icon.astro';
   </div>
 
   <div class="kontener hero__dol">
+    {slajdy.length > 1 && (
     <div class="hero__sterowanie">
       <button class="hero__strzalka" type="button" aria-label="Poprzednie zdjęcie" data-poprz>
         <Icon name="arrow-left" size={20} />
       </button>
       <div class="hero__kropki" role="group" aria-label="Wybierz zdjęcie">
         {
-          hero.map((r, i) => (
+          slajdy.map((r, i) => (
             <button
               class="hero__kropka"
               type="button"
@@ -93,9 +98,12 @@ import Icon from './Icon.astro';
         <span class="ikona-play"><Icon name="play" size={16} /></span>
       </button>
     </div>
-    <p class="hero__podpis" data-podpis-pole>
-      <span class="hero__podpis-nazwa">{hero[0].nazwa}</span>
-      <span class="hero__podpis-miejsce">{hero[0].miejsce}</span>
-    </p>
+    )}
+    {pierwszy && (
+      <p class="hero__podpis" data-podpis-pole>
+        <span class="hero__podpis-nazwa">{pierwszy.nazwa}</span>
+        <span class="hero__podpis-miejsce">{pierwszy.miejsce}</span>
+      </p>
+    )}
   </div>
 </section>
